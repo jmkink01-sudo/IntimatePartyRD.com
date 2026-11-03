@@ -1,0 +1,6 @@
+.DS_Store
+.remember/
+.claude/
+.playwright-mcp/
+*.local
+Thumbs.db
