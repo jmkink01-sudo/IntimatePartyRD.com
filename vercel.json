@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/eventos/junio-2026", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
