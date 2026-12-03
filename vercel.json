@@ -1,6 +1,21 @@
 {
   "redirects": [
-    { "source": "/eventos/junio-2026", "destination": "/", "permanent": true }
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "intimatepartyrd.com"
+        }
+      ],
+      "destination": "https://www.intimatepartyrd.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/eventos/junio-2026",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
@@ -36,5 +51,6 @@
         }
       ]
     }
-  ]
+  ],
+  "cleanUrls": true
 }
