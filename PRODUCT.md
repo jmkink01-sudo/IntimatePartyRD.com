@@ -10,7 +10,7 @@ Adults 18+ in the Dominican Republic and the Dominican diaspora (particularly NY
 
 ## Product Purpose
 
-A landing page that drives ticket sales for Intimate Party RD, the premier exclusive adult/swinger event in the Dominican Republic. Success means a qualified attendee buying a ticket via Linktree. Secondary goal: establishing brand legitimacy and discretion as foundational trust signals — 10 years of history, sold-out events, strict safety codes.
+A landing page that drives ticket sales for Intimate Party RD, the premier exclusive adult/swinger event in the Dominican Republic. Success means a qualified attendee buying a ticket or reserving a spot at intimatepartyrd.com/eventos (checkout on elclandestinord.com). Secondary goal: establishing brand legitimacy and discretion as foundational trust signals — 10 years of history, sold-out events, strict safety codes.
 
 ## Brand Personality
 
