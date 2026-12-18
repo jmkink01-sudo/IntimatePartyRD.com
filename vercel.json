@@ -15,6 +15,26 @@
       "source": "/eventos/junio-2026",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/cuenta",
+      "destination": "https://elclandestinord.com/cuenta",
+      "statusCode": 308
+    },
+    {
+      "source": "/cuenta/:path*",
+      "destination": "https://elclandestinord.com/cuenta/:path*",
+      "statusCode": 308
+    },
+    {
+      "source": "/auth",
+      "destination": "https://elclandestinord.com/auth",
+      "statusCode": 308
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "https://elclandestinord.com/auth/:path*",
+      "statusCode": 308
     }
   ],
   "headers": [
