@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>Eventos Intimate Party RD | Intimate Social y Intimate · Santiago, RD</title>
   <meta name="description" content="Próximas noches de Intimate Party RD en Santiago: Intimate Social (8 de enero, abierto, nada explícito) e Intimate Enero (22 de enero, +18). Reserva tu lugar en línea." />
   <meta name="robots" content="index, follow" />
@@ -37,7 +38,7 @@
       --rose: #e8b4a4;
       --cream: #f4e9df;
       --text: #d9cdc4;
-      --muted: #9a8b86;
+      --muted: #b3a5a0;
       --line: rgba(232,180,164,.18);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -62,15 +63,16 @@
     .nav-logo { display: block; line-height: 0; }
     .nav-logo img { height: 34px; width: auto; }
     .nav-links { display: flex; gap: 1.4rem; list-style: none; align-items: center; }
-    .nav-links a { text-decoration: none; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text); padding: .6rem 0; }
+    .nav-links a { text-decoration: none; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text); display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
     .nav-links a:hover { color: var(--rose); }
-    .nav-links .cta { border: 1px solid var(--rose); color: var(--rose); padding: .55rem 1rem; }
+    .nav-links .cta { border: 1px solid var(--rose); color: var(--rose); padding: 0 1rem; }
+    .nav-logo { min-height: 44px; display: flex; align-items: center; }
     @media (max-width: 560px) { .nav-links li.hide-s { display: none; } .nav-links { gap: 1rem; } }
 
     /* HERO */
     .hero {
-      position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center;
-      padding: 7rem 1.5rem 5rem; overflow: hidden; isolation: isolate;
+      position: relative; min-height: 88svh; display: grid; place-items: center; text-align: center;
+      padding: 6rem 1.5rem 3rem; overflow: hidden; isolation: isolate;
       background:
         radial-gradient(ellipse 80% 55% at 50% 38%, rgba(140,23,54,.55), transparent 70%),
         radial-gradient(ellipse 60% 40% at 15% 100%, rgba(90,15,36,.7), transparent 70%),
@@ -92,7 +94,7 @@
     }
     @keyframes breathe { 0%,100% { opacity: .75; scale: 1; } 50% { opacity: 1; scale: 1.08; } }
     .hero-inner { max-width: 760px; }
-    .hero-logo { width: min(64vw, 300px); height: auto; margin: 0 auto 2rem; display: block; filter: drop-shadow(0 0 28px rgba(217,102,58,.45)); }
+    .hero-logo { width: min(50vw, 260px); height: auto; margin: 0 auto 1.4rem; display: block; filter: drop-shadow(0 0 28px rgba(217,102,58,.45)); }
     .eyebrow { font-size: .66rem; letter-spacing: .34em; text-transform: uppercase; color: var(--rose); }
     .hero h1 {
       font-family: 'Cormorant Garamond', serif; font-weight: 300; color: var(--cream);
@@ -112,7 +114,8 @@
     }
     .btn:hover { transform: translateY(-2px); border-color: var(--rose); box-shadow: 0 14px 50px -8px rgba(217,102,58,.55); }
     .btn.ghost { background: transparent; box-shadow: none; color: var(--rose); }
-    .scroll-hint { position: absolute; bottom: 1.6rem; left: 50%; translate: -50% 0; width: 1px; height: 46px; background: linear-gradient(var(--rose), transparent); opacity: .7; }
+    .help { margin-top: 1rem; font-size: .85rem; }
+    .help a, footer a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
 
     /* SECCIONES */
     section { padding: 5rem 1.5rem; }
@@ -146,6 +149,7 @@
     .mon { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--rose); line-height: 1.5; }
     .card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.9rem; color: var(--cream); line-height: 1.1; }
     .teaser { font-size: .9rem; color: var(--text); }
+    .price { font-size: .82rem; color: var(--rose); font-weight: 500; font-variant-numeric: tabular-nums; }
     details { border-top: 1px solid var(--line); padding-top: .8rem; }
     summary { cursor: pointer; list-style: none; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); min-height: 44px; display: flex; align-items: center; justify-content: space-between; }
     summary::-webkit-details-marker { display: none; }
@@ -191,6 +195,7 @@
     <ul class="nav-links">
       <li class="hide-s"><a href="/">Inicio</a></li>
       <li class="hide-s"><a href="#camino">El camino</a></li>
+      <li><a href="/cuenta">Mi cuenta</a></li>
       <li><a class="cta" href="#eventos">Reservar</a></li>
     </ul>
   </nav>
@@ -203,8 +208,8 @@
       <h1>Una noche para <em>dejarte llevar</em></h1>
       <p class="lede">Luz baja, miradas largas y la certeza de estar entre personas que saben lo que buscan.</p>
       <a class="btn" href="#eventos">Ver las próximas noches</a>
+      <p class="help"><a href="/#primera-vez">¿Primera vez? Así funciona</a></p>
     </div>
-    <span class="scroll-hint" aria-hidden="true"></span>
   </header>
 
   <main>
@@ -263,7 +268,7 @@
 
   <footer>
     <p>© 2026 Intimate Party RD · Evento privado para mayores de 18 años.</p>
-    <p><a href="/">Inicio</a> · <a href="/ediciones">Ediciones</a> · <a href="/blog">Blog</a></p>
+    <p><a href="/">Inicio</a> · <a href="/ediciones">Ediciones</a> · <a href="/blog">Blog</a> · <a href="/cuenta">Mis entradas</a></p>
   </footer>
 
   <script>
@@ -276,9 +281,9 @@
     var WA = 'https://wa.me/18495680402?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Intimate%20Party%20RD';
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-    function msg() {
+    function msg(texto) {
       grid.replaceChildren();
-      var d = el('div', 'msg', 'Estamos preparando la próxima noche. Escríbenos y te avisamos primero.');
+      var d = el('div', 'msg', texto || 'Estamos preparando la próxima noche. Escríbenos y te avisamos primero.');
       d.appendChild(document.createElement('br'));
       var a = el('a', 'btn', 'Escribir por WhatsApp'); a.href = WA; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.marginTop = '1.2rem';
       d.appendChild(a); grid.appendChild(d);
@@ -306,8 +311,21 @@
       return box;
     }
 
+    // Precios tal cual están en las taquillas. Las de RD$0 (voluntariado) no se anuncian.
+    function precios(ev) {
+      var t = (ev.evento_taquillas || []).filter(function (x) { return x.activo && Number(x.precio) > 0; })
+        .sort(function (a, b) { return a.orden - b.orden; })
+        .map(function (x) { return x.nombre.split(' + ')[0].replace(' (hombre y mujer)', '') + ' RD$' + Number(x.precio).toLocaleString('en-US'); });
+      if (ev.registro_gratis) t.unshift('Parejas y mujeres: gratis');
+      return t.join(' · ');
+    }
+    // El flyer original pesa más de 1 MB: se pide reducido al mismo almacenamiento.
+    function chico(url) {
+      return url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') + (url.indexOf('?') < 0 ? '?' : '&') + 'width=720&height=900&quality=75';
+    }
+
     var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santo_Domingo' });
-    var qs = 'select=id,titulo,descripcion,fecha,hora,imagen_url,slug,location_id,registro_gratis,solo_asistentes'
+    var qs = 'select=id,titulo,descripcion,fecha,hora,imagen_url,slug,location_id,registro_gratis,solo_asistentes,evento_taquillas(nombre,precio,orden,activo)'
       + '&activo=eq.true&fecha=gte.' + hoy
       + '&location_id=eq.' + LOC_INTIMATE
       + '&or=(solo_invitacion.eq.false,registro_gratis.eq.true)'
@@ -326,7 +344,8 @@
           fly.appendChild(el('span', 'tag' + (explicito ? ' hot' : ''), ev.registro_gratis ? 'Social · Nada explícito' : (explicito ? 'Evento explícito · +18' : 'Evento')));
           if (ev.imagen_url) {
             var img = document.createElement('img');
-            img.src = ev.imagen_url; img.alt = 'Flyer de ' + ev.titulo; img.loading = 'lazy'; img.width = 1080; img.height = 1350;
+            img.onerror = function () { this.onerror = null; this.src = ev.imagen_url; };
+            img.src = chico(ev.imagen_url); img.alt = 'Flyer de ' + ev.titulo; img.loading = 'lazy'; img.width = 1080; img.height = 1350;
             fly.appendChild(img);
           }
           var body = el('div', 'body');
@@ -340,6 +359,8 @@
           when.appendChild(mon);
           body.appendChild(when);
           body.appendChild(el('h3', '', ev.titulo));
+          var precio = precios(ev);
+          if (precio) body.appendChild(el('p', 'price', precio));
           // Qué se puede decir en público: la misma regla de elclandestinord.com (lib/eventosPublico.ts).
           // Explícito: sin descripción (ahí va el lugar). Social: sin nombrar el local ni pisos.
           var parrafos = (ev.descripcion || '').split('\n\n').filter(Boolean);
@@ -366,7 +387,7 @@
           grid.appendChild(card);
         });
       })
-      .catch(msg);
+      .catch(function () { msg('No pudimos cargar las fechas. Recarga la página o escríbenos y te las pasamos.'); });
   </script>
 <script src="https://elclandestinord.com/chat-widget.js" data-slug="intimate" defer></script>
 </body>
