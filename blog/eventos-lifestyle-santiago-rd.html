@@ -73,6 +73,7 @@
   ]
 }
   </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root { --bg:#0c0c0c; --gold:#c9943a; --cream:#f0e8d8; --text:#d4ccc0; --muted:#7a736a; --border:rgba(201,148,58,0.2); }
@@ -107,6 +108,12 @@
     .faq summary { cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--cream); }
     .faq details p { margin-top: 0.8rem; }
     .related { font-size: 0.88rem; }
+    :root { --muted:#a8a096; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .cta-box .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; }
+    .cta-box .alt a, footer a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+    .faq summary { min-height: 44px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   </style>
 
 </head>
@@ -150,8 +157,8 @@
   <div class="cta-box">
     <h3>Reserva con discreción</h3>
     <p style="color:var(--muted); font-size:0.88rem;">Cupos limitados. Solo mayores de 18 años.</p>
-    <a href="https://wa.me/18495680402?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Intimate%20Party%20RD" target="_blank" rel="noopener noreferrer" class="btn">Escríbenos por WhatsApp →</a>
-    <p style="margin-top:1rem; font-size:0.82rem;"><a href="https://www.intimatepartyrd.com/eventos">Ver próximas noches</a></p>
+    <a href="/eventos" class="btn">Ver noches y reservar</a>
+    <p class="alt" style="margin-top:0.5rem; font-size:0.85rem;"><a href="https://wa.me/18495680402?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Intimate%20Party%20RD" target="_blank" rel="noopener noreferrer">¿Dudas? Escríbenos por WhatsApp</a></p>
   </div>
 
 </article>
