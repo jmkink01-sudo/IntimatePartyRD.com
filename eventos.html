@@ -212,7 +212,7 @@
       <div class="wrap">
         <p class="rule">Próximas noches</p>
         <h2 class="title">Elige tu <em>noche</em></h2>
-        <p class="sub">Cupos limitados. Tu lugar se confirma en línea, desde tu cuenta de El Clandestino.</p>
+        <p class="sub">Cupos limitados. Tu lugar se confirma en línea, desde tu cuenta, con tu WhatsApp verificado.</p>
         <div class="grid" id="grid" aria-live="polite">
           <div class="skeleton"></div><div class="skeleton"></div>
         </div>
@@ -307,7 +307,7 @@
     }
 
     var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santo_Domingo' });
-    var qs = 'select=id,titulo,descripcion,fecha,hora,imagen_url,slug,location_id,registro_gratis'
+    var qs = 'select=id,titulo,descripcion,fecha,hora,imagen_url,slug,location_id,registro_gratis,solo_asistentes'
       + '&activo=eq.true&fecha=gte.' + hoy
       + '&location_id=eq.' + LOC_INTIMATE
       + '&or=(solo_invitacion.eq.false,registro_gratis.eq.true)'
@@ -322,7 +322,7 @@
         evs.forEach(function (ev) {
           var card = el('article', 'card');
           var fly = el('div', 'flyer');
-          var explicito = /expl[ií]cito/i.test(ev.descripcion || '') && !ev.registro_gratis;
+          var explicito = ev.solo_asistentes === true;
           fly.appendChild(el('span', 'tag' + (explicito ? ' hot' : ''), ev.registro_gratis ? 'Social · Nada explícito' : (explicito ? 'Evento explícito · +18' : 'Evento')));
           if (ev.imagen_url) {
             var img = document.createElement('img');
@@ -340,13 +340,23 @@
           when.appendChild(mon);
           body.appendChild(when);
           body.appendChild(el('h3', '', ev.titulo));
-          var desc = ev.descripcion || '';
-          var teaser = desc.split('\n\n')[0];
+          // Qué se puede decir en público: la misma regla de elclandestinord.com (lib/eventosPublico.ts).
+          // Explícito: sin descripción (ahí va el lugar). Social: sin nombrar el local ni pisos.
+          var parrafos = (ev.descripcion || '').split('\n\n').filter(Boolean);
+          var teaser = '', resto = [];
+          if (explicito) {
+            teaser = 'Solo para quienes ya vinieron a un Intimate o Intimate Social. Los detalles se ven desde tu cuenta.';
+          } else if (ev.registro_gratis) {
+            teaser = 'Para conversar y conocer gente, nada explícito. Al llegar: llega a Magnolia y pregunta por tu reservación.';
+            resto = parrafos.filter(function (p) { return !/clandestino|\bpisos?\b/i.test(p); });
+          } else {
+            teaser = parrafos[0] || ''; resto = parrafos.slice(1);
+          }
           if (teaser) body.appendChild(el('p', 'teaser', teaser));
-          if (desc.split('\n\n').length > 1) {
+          if (resto.length) {
             var d = document.createElement('details');
             d.appendChild(el('summary', '', 'Reglas y detalles'));
-            d.appendChild(detalles(desc.slice(teaser.length)));
+            d.appendChild(detalles(resto.join('\n\n')));
             body.appendChild(d);
           }
           var a = el('a', 'btn', ev.registro_gratis ? 'Reservar mi lugar' : 'Comprar entrada');
