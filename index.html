@@ -55,9 +55,18 @@
           "url": "https://wa.me/18495680402"
         },
         "areaServed": [
-          { "@type": "Country", "name": "República Dominicana" },
-          { "@type": "City", "name": "Santiago de los Caballeros" },
-          { "@type": "City", "name": "Santo Domingo" }
+          {
+            "@type": "Country",
+            "name": "República Dominicana"
+          },
+          {
+            "@type": "City",
+            "name": "Santiago de los Caballeros"
+          },
+          {
+            "@type": "City",
+            "name": "Santo Domingo"
+          }
         ]
       },
       {
@@ -65,34 +74,82 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Cómo puedo asistir al evento swinger en RD?",
+            "name": "Es mi primera vez, ¿por dónde empiezo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Las ediciones son por invitación. Escríbenos por mensaje directo a @intimateparty.rd en Instagram y te indicamos cómo acceder. Los cupos son limitados para garantizar la exclusividad."
+              "text": "Por el Intimate Social: una noche para conversar y conocer gente, abierta a todos, con reserva obligatoria, sin juegos y nada explícito."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Dónde se realiza el evento swinger Intimate Party RD?",
+            "name": "¿Tengo que participar en algo que no quiera?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "La locación es una sorpresa revelada solo a los portadores de tickets confirmados, 48 horas antes del evento en República Dominicana."
+              "text": "No. Cada persona decide hasta dónde participa y un “no” se respeta siempre, sin explicaciones."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Cuál es la edad mínima para el evento adulto en RD?",
+            "name": "¿Cómo reservo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El acceso está estrictamente restringido a personas mayores de 18 años. Se requiere identificación válida en la puerta."
+              "text": "En línea, desde la página de eventos, con tu cuenta y tu WhatsApp verificado. Cada persona se registra con su propio contacto. Tu lugar no está garantizado hasta que lo confirmes."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Puedo ir solo al evento swinger en República Dominicana?",
+            "name": "¿Puedo ir solo o sola?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí, puedes asistir solo o sola. Tanto singles como parejas son bienvenidos en Intimate Party RD."
+              "text": "Sí, al Social. El cupo se organiza para que haya equilibrio entre mujeres y hombres: si tu categoría se llena, entras en lista de espera y te avisamos por WhatsApp. Por política del local, el hombre solo paga entrada en línea."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo comprar directo el Intimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solo si ya asististe a un Intimate o a un Intimate Social. Tu cuenta queda marcada después de tu primera asistencia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde es?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Santiago. La ubicación se informa solo a quienes tienen su reserva confirmada, por discreción."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se pueden tomar fotos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Está prohibido tomar fotos o videos de otros asistentes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo me visto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se espera un look elegante, sensual o temático según la edición. Los detalles se publican junto con la confirmación."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Piden identificación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. El acceso es estrictamente para mayores de 18 años y se requiere identificación válida."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay devoluciones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Las entradas no son reembolsables, pero son transferibles a otra persona mayor de 18 años. Si reservaste el Social y no puedes ir, cancela para liberar tu lugar."
             }
           }
         ]
@@ -101,6 +158,7 @@
   }
   </script>
 
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -113,7 +171,7 @@
       --gold-light: #e0b96a;
       --cream: #f0e8d8;
       --text: #d4ccc0;
-      --muted: #7a736a;
+      --muted: #a8a096;
       --border: rgba(201,148,58,0.2);
     }
 
@@ -144,6 +202,10 @@
     }
 
     .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      white-space: nowrap;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.3rem;
       font-weight: 400;
@@ -155,11 +217,14 @@
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 1.4rem;
       list-style: none;
     }
 
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--text);
       text-decoration: none;
       font-size: 0.72rem;
@@ -205,6 +270,8 @@
     #hero {
       position: relative;
       min-height: 100vh;
+      min-height: 100svh;
+      padding: 5.5rem 1rem 2.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -233,8 +300,8 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 800px;
-      padding: 2rem;
+      max-width: 640px;
+      width: 100%;
     }
 
     .hero-badge {
@@ -245,12 +312,12 @@
       letter-spacing: 0.3em;
       text-transform: uppercase;
       padding: 0.4rem 1.2rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .hero-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 8vw, 7rem);
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
       font-weight: 300;
       line-height: 1.0;
       color: var(--cream);
@@ -276,24 +343,42 @@
 
     .hero-sub {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-size: clamp(1.15rem, 2.8vw, 1.35rem);
       font-weight: 300;
       font-style: italic;
-      color: var(--muted);
-      margin-top: 1rem;
-      margin-bottom: 3rem;
-      letter-spacing: 0.05em;
+      color: var(--text);
+      font-style: italic;
+      max-width: 34ch;
+      margin: 1.2rem auto 1.5rem;
     }
 
-    .hero-actions {
+    .hero-proxima {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      margin-bottom: 1.5rem;
       display: flex;
-      gap: 1rem;
+      flex-direction: column;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      min-height: 6.2rem;
       justify-content: center;
-      flex-wrap: wrap;
     }
+    .hero-proxima strong { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.7rem; color: var(--cream); line-height: 1.3; }
+    .hero-proxima strong::first-letter { text-transform: uppercase; }
+    .hp-label { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); }
+
+    .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+    .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); font-size: 0.85rem; text-underline-offset: 4px; }
+    .hero-seguro { margin-top: 1rem; font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 
     .btn-primary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
       background: var(--gold);
       color: var(--bg);
       font-family: 'Montserrat', sans-serif;
@@ -309,54 +394,6 @@
     .btn-primary:hover {
       background: var(--gold-light);
       transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      display: inline-block;
-      border: 1px solid var(--border);
-      color: var(--cream);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 1rem 2.5rem;
-      transition: border-color 0.3s, color 0.3s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--muted);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      animation: scrollPulse 2.5s ease-in-out infinite;
-    }
-
-    .hero-scroll::after {
-      content: '';
-      display: block;
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-    }
-
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
-      50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
     }
 
     /* ─── SECTIONS ─── */
@@ -505,63 +542,23 @@
       border-width: 0 2px 2px 0;
     }
 
-    .evento-month {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 10vw, 5.5rem);
-      font-weight: 300;
-      color: var(--gold);
-      line-height: 1;
-      display: block;
-    }
+    .noche { padding: 1.4rem 0; border-bottom: 1px solid var(--border); }
+    .noche:first-child { padding-top: 0; }
+    .noche-titulo { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.9rem; color: var(--gold-light); line-height: 1.2; }
+    .noche-fecha { color: var(--cream); font-size: 0.95rem; }
+    .noche-fecha::first-letter { text-transform: uppercase; }
+    .noche-tipo { color: var(--muted); font-size: 0.82rem; }
 
-    .evento-year {
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 0.3rem;
-      display: block;
-    }
+    #primera-vez { background: var(--bg2); }
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; list-style: none; }
+    .pasos li { border-top: 1px solid var(--border); padding-top: 1.2rem; font-size: 0.9rem; }
+    .pasos h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; line-height: 1.25; }
+    .nota { margin-top: 2rem; font-size: 0.9rem; color: var(--cream); }
 
     .evento-desc {
       font-size: 0.9rem;
       color: var(--text);
-      margin: 1.5rem 0 2.5rem;
-    }
-
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin: 2rem 0;
-    }
-
-    .countdown-item {
-      text-align: center;
-    }
-
-    .countdown-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.8rem;
-      font-weight: 300;
-      color: var(--cream);
-      display: block;
-      line-height: 1;
-    }
-
-    .countdown-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .countdown-sep {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.5rem;
-      color: var(--border);
-      align-self: flex-start;
-      margin-top: 0.2rem;
+      margin: 1.5rem 0;
     }
 
     /* ─── REGLAS ─── */
@@ -616,47 +613,13 @@
       background: var(--bg2);
     }
 
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 3rem;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      padding: 1.8rem;
-      cursor: pointer;
-      transition: border-color 0.3s;
-    }
-
-    .faq-item:hover {
-      border-color: rgba(201,148,58,0.4);
-    }
-
-    .faq-q {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--cream);
-      margin-bottom: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .faq-q span {
-      color: var(--gold);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .faq-a {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .faq-list { max-width: 720px; margin-top: 2rem; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: 0.8rem 0; color: var(--cream); font-size: 0.95rem; font-weight: 400; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; }
+    .faq-item[open] summary::after { content: "–"; }
+    .faq-item p { font-size: 0.9rem; padding-bottom: 1.2rem; max-width: 65ch; }
 
     /* ─── TESTIMONIOS ─── */
     #testimonios {
@@ -794,13 +757,31 @@
       letter-spacing: 0.1em;
     }
 
+    .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.8rem; }
+    .footer-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; color: var(--gold); }
+
     /* ─── RESPONSIVE ─── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
+    /* Teléfonos pequeños: el botón principal debe verse sin bajar. */
+    @media (max-width: 380px) {
+      .hero-badge { letter-spacing: 0.16em; margin-bottom: 0.8rem; }
+      .hero-title .hero-h1-desc { letter-spacing: 0.14em; margin-top: 0.6rem; }
+      .hero-sub { font-size: 1rem !important; margin: 0.7rem auto 0.9rem !important; }
+      .hero-proxima { padding: 0.5rem 0; margin-bottom: 0.9rem; min-height: 0; }
+      .hero-proxima strong { font-size: 1.4rem !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    @media (max-width: 960px) {
+      .nav-links { gap: 1rem; }
+    }
+
+    @media (max-width: 860px) {
+      nav { padding: 0.6rem 1.25rem; backdrop-filter: none; }
 
       .nav-links { display: none; }
 
-      .hamburger { display: flex; }
+      .hamburger { display: flex; position: relative; z-index: 101; width: 44px; height: 44px; align-items: center; justify-content: center; }
 
       .nav-links.open {
         display: flex;
@@ -810,7 +791,8 @@
         background: rgba(12,12,12,0.98);
         justify-content: center;
         align-items: center;
-        gap: 2rem;
+        gap: 0.4rem;
+        overflow-y: auto;
         font-size: 1rem;
         z-index: 99;
       }
@@ -821,13 +803,10 @@
 
       .concepto-grid { grid-template-columns: 1fr; gap: 3rem; }
 
-      .faq-grid { grid-template-columns: 1fr; }
+      .pasos { grid-template-columns: 1fr; gap: 1.5rem; }
 
       .evento-box { padding: 2.5rem 1.5rem; }
 
-      .countdown { gap: 1rem; }
-
-      .countdown-sep { display: none; }
     }
   </style>
 </head>
@@ -837,15 +816,15 @@
   <nav>
     <a class="nav-logo" href="#hero">Intimate<em style="font-style:normal; color:var(--text);">&nbsp;·&nbsp;</em>RD</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#concepto">Concepto</a></li>
-      <li><a href="#evento">Evento</a></li>
       <li><a href="/eventos">Eventos</a></li>
+      <li><a href="#primera-vez">Primera vez</a></li>
       <li><a href="/ediciones">Ediciones</a></li>
       <li><a href="#reglas">Reglas</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="https://wa.me/18495680402?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Intimate%20Party%20RD" target="_blank" rel="noopener noreferrer" class="nav-cta">Contacto</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="/cuenta">Mi cuenta</a></li>
+      <li><a href="https://wa.me/18495680402?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Intimate%20Party%20RD" target="_blank" rel="noopener noreferrer" class="nav-cta">WhatsApp</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menú" onclick="toggleMenu()">
+    <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -855,66 +834,58 @@
     <div class="hero-bg"></div>
     <div class="hero-lines"></div>
     <div class="hero-content">
-      <div class="hero-badge">⛔ Solo Adultos · 18+ · República Dominicana</div>
+      <div class="hero-badge">Solo adultos · 18+ · Santiago, RD</div>
       <h1 class="hero-title">
         <em>Intimate</em><br>Party RD
         <span class="hero-h1-desc">Fiesta swinger para parejas lifestyle en República Dominicana</span>
       </h1>
-      <p class="hero-sub">Somos un evento, no un lugar.</p>
+      <p class="hero-sub">Noches privadas para parejas y personas de mente abierta. Con reserva, reglas claras y sin fotos.</p>
+      <div class="hero-proxima" id="hero-proxima">
+        <span class="hp-label">Próximas noches</span>
+        <span>Santiago de los Caballeros · con reserva previa</span>
+      </div>
       <div class="hero-actions">
-        <a href="/eventos" class="btn-primary">Ver próximos eventos</a>
-        <a href="https://wa.me/18495680402?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Intimate%20Party%20RD" target="_blank" rel="noopener noreferrer" class="btn-outline">Escríbenos por WhatsApp</a>
-        <a href="https://www.instagram.com/intimateparty.rd/" target="_blank" rel="noopener noreferrer" class="btn-outline">Instagram</a>
-        <a href="#concepto" class="btn-outline">Conocer Más</a>
+        <a href="/eventos" class="btn-primary" id="hero-cta">Ver fechas y reservar</a>
+        <a href="#primera-vez" class="text-link">¿Primera vez? Así funciona</a>
       </div>
-    </div>
-    <div class="hero-scroll">Scroll</div>
-  </section>
-
-  <!-- ── CONCEPTO ── -->
-  <section id="concepto">
-    <div class="container">
-      <div class="concepto-grid">
-        <div class="concepto-text">
-          <div class="section-label">Concepto</div>
-          <h2 class="section-title">¿Qué es<br><em>Intimate Party?</em></h2>
-          <p>Intimate Party RD es el <strong>evento swinger y adultos más exclusivo de la República Dominicana</strong>. Nacimos en Nueva York en 2016 como <a href="https://intimateparty.nyc" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Intimate Party NYC</a> y llevamos más de una década creando experiencias únicas para personas de mente abierta.</p>
-          <p>Somos la referencia del <strong>lifestyle swinger en RD</strong>. Lo que comenzó en NY evolucionó hasta convertirse en el evento adulto más esperado de República Dominicana — cada edición en una locación sorpresa, con una atmósfera de misterio, sensualidad y conexión genuina.</p>
-          <p>No somos un club ni un lugar fijo — somos el <strong>evento adulto #1 de República Dominicana</strong>, con 10 años de trayectoria que nos respaldan.</p>
-          <div class="concepto-stats">
-            <div class="stat">
-              <span class="stat-num">2016</span>
-              <span class="stat-label">Fundado en Nueva York</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">14+</span>
-              <span class="stat-label">Eventos en RD</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="concepto-quote">
-            <p>"Un ambiente donde la libertad, el respeto y la discreción coexisten en perfecta armonía."</p>
-          </div>
-          <div class="divider" style="margin-top: 2.5rem;"></div>
-          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1rem; line-height: 1.8;">
-            Con más de 10 años organizando eventos en Nueva York y República Dominicana, cada asistente es seleccionado con cuidado para garantizar una experiencia de calidad. La privacidad de nuestra comunidad es nuestra mayor prioridad.
-          </p>
-        </div>
-      </div>
+      <p class="hero-seguro">Consentimiento siempre · Sin fotos de asistentes · Lugar solo con reserva confirmada</p>
     </div>
   </section>
 
-  <!-- ── PRÓXIMO EVENTO ── -->
+  <!-- ── PRÓXIMAS NOCHES ── -->
   <section id="evento">
     <div class="container">
-      <div class="section-label" style="justify-content: center;">Próximas Ediciones</div>
+      <div class="section-label" style="justify-content: center;">Próximas noches</div>
       <div class="evento-box">
-        <span class="evento-month">Enero 2027</span>
-        <span class="evento-year">Intimate Social · 8 ene &nbsp;|&nbsp; Intimate · 22 ene</span>
-        <p class="evento-desc">Dos noches en Santiago. Mira los flyers, las reglas y reserva tu lugar en línea.</p>
-        <a href="/eventos" class="btn-primary" style="margin-top: 1rem;">Ver eventos y reservar →</a>
+        <div id="proximas" aria-live="polite">
+          <p class="evento-desc">Mira las fechas, los flyers y las reglas de cada noche.</p>
         </div>
+        <a href="/eventos" class="btn-primary" id="proximas-cta" style="margin-top: 1.5rem;">Ver noches y reservar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRIMERA VEZ ── -->
+  <section id="primera-vez">
+    <div class="container">
+      <div class="section-label">Si es tu primera vez</div>
+      <h2 class="section-title">Cómo se <em>entra</em></h2>
+      <ol class="pasos">
+        <li>
+          <h3>Empieza por el Social</h3>
+          <p>El Intimate Social es una noche para conversar y conocer gente: nada explícito, sin juegos y sin cover. Es la puerta de entrada.</p>
+        </li>
+        <li>
+          <h3>Reserva en línea</h3>
+          <p>Con tu cuenta y tu WhatsApp verificado. Cada persona con su propio número. No hay venta en la puerta, y el lugar se informa solo a reservas confirmadas.</p>
+        </li>
+        <li>
+          <h3>Después, Intimate</h3>
+          <p>Con tu primera asistencia tu cuenta queda marcada. Solo así se puede comprar el Intimate, el evento completo.</p>
+        </li>
+      </ol>
+      <p class="nota" id="precio-social">Por política del local, el hombre solo paga entrada en línea; el precio sale en cada evento.</p>
+      <a href="/eventos" class="btn-primary" style="margin-top: 1.5rem;">Ver noches y reservar</a>
     </div>
   </section>
 
@@ -962,32 +933,82 @@
   <!-- ── FAQ ── -->
   <section id="faq">
     <div class="container">
-      <div class="section-label">Preguntas Frecuentes — Evento Swinger RD</div>
-      <h2 class="section-title">Todo lo que<br>necesitas <em>saber</em></h2>
-      <div class="faq-grid">
-        <div class="faq-item">
-          <div class="faq-q">¿Cómo puedo asistir al evento swinger en RD? <span>+</span></div>
-          <p class="faq-a">Las ediciones son por invitación: escríbenos por mensaje directo a @intimateparty.rd en Instagram. Los cupos son limitados para garantizar la exclusividad y comodidad de todos los asistentes en el mejor evento swinger de República Dominicana.</p>
+      <div class="section-label">Preguntas Frecuentes</div>
+      <h2 class="section-title">Antes de <em>venir</em></h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Es mi primera vez, ¿por dónde empiezo?</summary>
+          <p>Por el Intimate Social: una noche para conversar y conocer gente, abierta a todos, con reserva obligatoria, sin juegos y nada explícito.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Tengo que participar en algo que no quiera?</summary>
+          <p>No. Cada persona decide hasta dónde participa y un “no” se respeta siempre, sin explicaciones.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo reservo?</summary>
+          <p>En línea, desde la página de eventos, con tu cuenta y tu WhatsApp verificado. Cada persona se registra con su propio contacto. Tu lugar no está garantizado hasta que lo confirmes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo ir solo o sola?</summary>
+          <p>Sí, al Social. El cupo se organiza para que haya equilibrio entre mujeres y hombres: si tu categoría se llena, entras en lista de espera y te avisamos por WhatsApp. Por política del local, el hombre solo paga entrada en línea.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo comprar directo el Intimate?</summary>
+          <p>Solo si ya asististe a un Intimate o a un Intimate Social. Tu cuenta queda marcada después de tu primera asistencia.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Dónde es?</summary>
+          <p>En Santiago. La ubicación se informa solo a quienes tienen su reserva confirmada, por discreción.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Se pueden tomar fotos?</summary>
+          <p>No. Está prohibido tomar fotos o videos de otros asistentes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo me visto?</summary>
+          <p>Se espera un look elegante, sensual o temático según la edición. Los detalles se publican junto con la confirmación.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Piden identificación?</summary>
+          <p>Sí. El acceso es estrictamente para mayores de 18 años y se requiere identificación válida.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Hay devoluciones?</summary>
+          <p>Las entradas no son reembolsables, pero son transferibles a otra persona mayor de 18 años. Si reservaste el Social y no puedes ir, cancela para liberar tu lugar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONCEPTO ── -->
+  <section id="concepto">
+    <div class="container">
+      <div class="concepto-grid">
+        <div class="concepto-text">
+          <div class="section-label">Concepto</div>
+          <h2 class="section-title">¿Qué es<br><em>Intimate Party?</em></h2>
+          <p>Intimate Party RD es el <strong>evento swinger y adultos más exclusivo de la República Dominicana</strong>. Nacimos en Nueva York en 2016 como <a href="https://intimateparty.nyc" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Intimate Party NYC</a> y llevamos más de una década creando experiencias únicas para personas de mente abierta.</p>
+          <p>Somos la referencia del <strong>lifestyle swinger en RD</strong>. Lo que comenzó en NY evolucionó hasta convertirse en el evento adulto más esperado de República Dominicana — cada edición en una locación sorpresa, con una atmósfera de misterio, sensualidad y conexión genuina.</p>
+          <p>No somos un club ni un lugar fijo — somos el <strong>evento adulto #1 de República Dominicana</strong>, con 10 años de trayectoria que nos respaldan.</p>
+          <div class="concepto-stats">
+            <div class="stat">
+              <span class="stat-num">2016</span>
+              <span class="stat-label">Fundado en Nueva York</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">14+</span>
+              <span class="stat-label">Eventos en RD</span>
+            </div>
+          </div>
         </div>
-        <div class="faq-item">
-          <div class="faq-q">¿Dónde se realiza el evento adulto en República Dominicana? <span>+</span></div>
-          <p class="faq-a">La locación es una sorpresa revelada solo a los portadores de tickets confirmados. Se comparte 48 horas antes del evento por los canales oficiales de Intimate Party RD.</p>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">¿Puedo ir solo/sola al evento swinger? <span>+</span></div>
-          <p class="faq-a">Sí, puedes asistir solo/sola. Nuestra comunidad swinger en RD es acogedora y los asistentes están acostumbrados a hacer nuevas conexiones.</p>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">¿Hay dress code en el evento adulto? <span>+</span></div>
-          <p class="faq-a">Sí. Se espera un look elegante, sensual o temático según la edición. Los detalles específicos se publican junto con la confirmación de tickets.</p>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">¿Se aceptan parejas en el evento swinger RD? <span>+</span></div>
-          <p class="faq-a">Claro que sí. Tanto singles como parejas son bienvenidos en Intimate Party RD. Cada quien establece sus propios límites y el espacio los respeta.</p>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">¿Los tickets del evento adulto son reembolsables? <span>+</span></div>
-          <p class="faq-a">Los tickets no son reembolsables, pero son transferibles. Si no puedes asistir, puedes ceder tu lugar a otra persona mayor de 18 años.</p>
+        <div>
+          <div class="concepto-quote">
+            <p>"Un ambiente donde la libertad, el respeto y la discreción coexisten en perfecta armonía."</p>
+          </div>
+          <div class="divider" style="margin-top: 2.5rem;"></div>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-top: 1rem; line-height: 1.8;">
+            Con más de 10 años organizando eventos en Nueva York y República Dominicana, cada asistente es seleccionado con cuidado para garantizar una experiencia de calidad. La privacidad de nuestra comunidad es nuestra mayor prioridad.
+          </p>
         </div>
       </div>
     </div>
@@ -1045,38 +1066,20 @@
     <div class="footer-logo">Intimate Party RD</div>
     <p class="footer-text">© 2026 · Intimate Party RD · República Dominicana · Solo Adultos +18</p>
     <p class="footer-text" style="margin-top: 0.4rem;">@intimateparty.rd · WhatsApp 849-568-0402</p>
+    <p class="footer-text footer-nav"><a href="/eventos">Eventos</a><a href="/cuenta">Mis entradas</a><a href="/ediciones">Ediciones</a><a href="/blog">Blog</a></p>
   </footer>
 
   <script>
-    // ── Mobile Menu ──
-    function toggleMenu() {
-      document.getElementById('navLinks').classList.toggle('open');
+    var menu = document.getElementById('navLinks'), boton = document.getElementById('hamburger');
+    function setMenu(abierto) {
+      menu.classList.toggle('open', abierto);
+      boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
     }
-
-    // Close menu on link click
-    document.querySelectorAll('#navLinks a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('navLinks').classList.remove('open');
-      });
-    });
-
-    // ── Scroll fade-in ──
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.regla-card, .testimonio-card, .faq-item, .stat').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-      observer.observe(el);
-    });
+    function toggleMenu() { setMenu(!menu.classList.contains('open')); }
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   </script>
+  <script src="/assets/proxima.js" defer></script>
 <script src="https://elclandestinord.com/chat-widget.js" data-slug="intimate" defer></script>
 </body>
 </html>
