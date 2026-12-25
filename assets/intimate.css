@@ -85,6 +85,8 @@ html[data-chat-listo] .texto.chat { display: flex; width: fit-content; }
 .reglas-noche li, .reglas-noche p { font-size: .94rem; margin-bottom: .5rem; }
 .reglas-noche h4 { color: var(--cream); font-size: 1rem; margin: .9rem 0 .35rem; }
 .vacio { border: 1px solid var(--line); border-radius: 8px; padding: 1.8rem 1.25rem; }
+/* Mientras llegan las fechas se guarda la pantalla entera: así las tarjetas no empujan lo que ya se estaba leyendo. */
+@media (scripting: enabled) { .noches[data-completa][aria-busy="true"] { min-height: 100vh; align-content: start; } }
 .cargando { min-height: 330px; border-radius: 8px; background: var(--ink3); animation: respira 1.5s ease-in-out infinite; }
 @keyframes respira { 50% { opacity: .55; } }
 
