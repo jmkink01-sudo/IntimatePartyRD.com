@@ -13,11 +13,11 @@
     return ' ·\u00a0' + ((h % 12) || 12) + ':' + p[1] + '\u00a0' + (h >= 12 ? 'PM' : 'AM');
   }
   function rd(n) { return 'RD$' + Number(n).toLocaleString('en-US'); }
-  // Taquillas de RD$0 (voluntariado) no se anuncian. El nombre sale como lo escribió el admin, sin los extras.
+  // Taquillas de RD$0 (voluntariado) no se anuncian. El nombre sale como en la tienda, con lo que incluye.
   function taquillas(ev) {
     return (ev.evento_taquillas || []).filter(function (t) { return t.activo && Number(t.precio) > 0; })
       .sort(function (a, b) { return a.orden - b.orden; })
-      .map(function (t) { return [t.nombre.split(' + ')[0].replace(' (hombre y mujer)', ''), rd(t.precio), /^pareja/i.test(t.nombre)]; });
+      .map(function (t) { return [t.nombre.replace(' (hombre y mujer)', ''), rd(t.precio), /^pareja/i.test(t.nombre)]; });
   }
   function precios(ev) {
     var t = taquillas(ev);
@@ -135,6 +135,9 @@
     if (!lista.length) return;
     var s = el('script', '', JSON.stringify(lista));
     s.type = 'application/ld+json';
+    // /eventos trae una copia escrita en el HTML (para quien no corre JavaScript): aquí se cambia por la del día.
+    s.id = 'ld-noches';
+    var fija = $('ld-noches'); if (fija) fija.remove();
     document.head.appendChild(s);
   }
   function pintar(evs) {
