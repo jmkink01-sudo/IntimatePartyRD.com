@@ -47,11 +47,13 @@
     });
     return caja;
   }
-  function flyer(ev) {
+  function flyer(ev, primera) {
     if (!ev.imagen_url) return null;
     var img = el('img', 'flyer');
     img.onerror = function () { this.onerror = null; this.src = ev.imagen_url; };
-    img.alt = 'Flyer de ' + ev.titulo; img.width = 240; img.height = 300; img.loading = 'lazy';
+    img.alt = 'Flyer de ' + ev.titulo; img.width = 240; img.height = 300; img.decoding = 'async';
+    // El primero de /eventos es lo que se ve al entrar: se pide ya. Los demás, al acercarse.
+    if (primera) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
     // El original pesa más de 1 MB: se pide reducido al mismo almacenamiento.
     img.src = ev.imagen_url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') + (ev.imagen_url.indexOf('?') < 0 ? '?' : '&') + 'width=480&height=600&quality=75';
     return img;
@@ -65,8 +67,8 @@
     });
     return b;
   }
-  function tarjeta(ev, completa) {
-    var c = el('article', 'noche'), img = flyer(ev), cab = el('div'), resto = el('div', 'resto');
+  function tarjeta(ev, completa, primera) {
+    var c = el('article', 'noche'), img = flyer(ev, primera), cab = el('div'), resto = el('div', 'resto');
     if (img) c.appendChild(img);
     cab.appendChild(el('h3', '', ev.titulo));
     cab.appendChild(el('p', 'fecha', fecha(ev) + hora(ev)));
@@ -150,13 +152,24 @@
     var g = $('noches'); if (!g) return;
     g.removeAttribute('aria-busy');
     if (!evs.length) { g.replaceChildren(aviso('Todavía no hay una fecha publicada. Las próximas noches salen aquí y en Instagram.')); return; }
-    g.replaceChildren.apply(g, evs.map(function (e) { return tarjeta(e, g.hasAttribute('data-completa')); }));
+    g.replaceChildren.apply(g, evs.map(function (e, i) { var completa = g.hasAttribute('data-completa'); return tarjeta(e, completa, completa && i === 0); }));
   }
   var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santo_Domingo' });
+  // Quien ya entró hoy ve al instante las noches de su última visita; la consulta de abajo las refresca.
+  var GUARDADO = 'intimate:noches', pintado = null;
+  try {
+    var g0 = JSON.parse(localStorage.getItem(GUARDADO) || 'null');
+    var vigentes = g0 && Date.now() - g0.t < 864e5 ? g0.evs.filter(function (e) { return e.fecha >= hoy; }) : [];
+    if (vigentes.length) { pintar(vigentes); pintado = JSON.stringify(vigentes); }
+  } catch (e) { pintado = null; }
   fetch(SB_URL + '/rest/v1/eventos?select=id,titulo,descripcion,fecha,hora,imagen_url,slug,registro_gratis,solo_asistentes,evento_taquillas(nombre,precio,orden,activo)' +
     '&activo=eq.true&fecha=gte.' + hoy + '&location_id=eq.' + LOC +
     '&or=(solo_invitacion.eq.false,registro_gratis.eq.true)&order=fecha.asc,hora.asc', { headers: { apikey: SB_KEY } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(pintar)
-    .catch(function () { var g = $('noches'); if (g) { g.removeAttribute('aria-busy'); g.replaceChildren(aviso('No pudimos cargar las fechas. Recarga la página o escríbenos y te las pasamos.')); } });
+    .then(function (evs) {
+      var texto = JSON.stringify(evs);
+      if (texto !== pintado) pintar(evs);
+      try { localStorage.setItem(GUARDADO, JSON.stringify({ t: Date.now(), evs: evs })); } catch (e) { /* sin memoria: la próxima vez se espera la consulta */ }
+    })
+    .catch(function () { if (pintado) return; var g = $('noches'); if (g) { g.removeAttribute('aria-busy'); g.replaceChildren(aviso('No pudimos cargar las fechas. Recarga la página o escríbenos y te las pasamos.')); } });
 })();
