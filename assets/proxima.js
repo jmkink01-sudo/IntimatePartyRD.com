@@ -81,6 +81,9 @@
       if (ev.solo_asistentes) resto.appendChild(el('p', '', 'Se abre con tu primera asistencia a un Intimate Social o a un Intimate. Los detalles se ven desde tu cuenta.'));
       if (ev.registro_gratis) resto.appendChild(el('p', '', 'Una noche para conversar y conocer gente. En pareja se hace un solo registro; quien viene por su cuenta usa su propio WhatsApp.'));
     }
+    // Solo con lo que se sabe: el nombre de la entrada ya lo dice y qué es lo confirmó el organizador.
+    if (taquillas(ev).some(function (t) { return /motor bunny/i.test(t[0]); })) resto.appendChild(el('p', '', 'Motor Bunny es un estimulador de placer femenino: las entradas que lo nombran traen un ticket para probarlo esa noche.'));
+    resto.appendChild(sistema());
     var fila = el('div', 'fila-btn');
     fila.appendChild(irA(ev, 'btn' + (ev.solo_asistentes ? ' borde' : ''), boton(ev)));
     if (completa && !ev.solo_asistentes) fila.appendChild(compartir(ev));
@@ -96,6 +99,8 @@
     c.appendChild(resto);
     return c;
   }
+  // Se dice antes del botón: la dirección cambia al reservar.
+  function sistema() { return el('p', 'sistema', 'La reserva se completa en el sistema de El Clandestino.'); }
   function aviso(texto) {
     var v = el('div', 'vacio'), f = el('div', 'fila-btn');
     v.appendChild(el('p', '', texto)); f.appendChild(porInstagram('Preguntar por Instagram')); v.appendChild(f);
@@ -110,7 +115,7 @@
       return;
     }
     var pr = p.registro_gratis ? 'Parejas y mujeres no pagan.' : p.solo_asistentes ? 'Solo para quienes ya asistieron.' : '';
-    h.replaceChildren(el('p', 'rotulo', 'Próxima noche: ' + p.titulo), el('p', 'fecha', fecha(p) + hora(p)), el('p', '', 'Santiago, con reserva. ' + pr), irA(p, 'btn', boton(p)), el('p', 'seguro', 'Sin fotos de asistentes. Cómo llegar se da en privado.'));
+    h.replaceChildren(el('p', 'rotulo', 'Próxima noche: ' + p.titulo), el('p', 'fecha', fecha(p) + hora(p)), el('p', '', 'Santiago, con reserva. ' + pr), sistema(), irA(p, 'btn', boton(p)), el('p', 'seguro', 'Sin fotos de asistentes. Cómo llegar se da en privado.'));
   }
   function social(evs) {
     var s = evs.filter(function (e) { return e.registro_gratis; })[0], h = s && taquillas(s)[0];
