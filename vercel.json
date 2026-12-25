@@ -18,23 +18,23 @@
     },
     {
       "source": "/cuenta",
-      "destination": "https://elclandestinord.com/cuenta",
-      "statusCode": 308
+      "destination": "https://elclandestinord.com/eventos/intimate/cuenta",
+      "statusCode": 307
     },
     {
       "source": "/cuenta/:path*",
       "destination": "https://elclandestinord.com/cuenta/:path*",
-      "statusCode": 308
+      "statusCode": 307
     },
     {
       "source": "/auth",
-      "destination": "https://elclandestinord.com/auth",
-      "statusCode": 308
+      "destination": "https://elclandestinord.com/auth?next=/eventos/intimate/cuenta",
+      "statusCode": 307
     },
     {
       "source": "/auth/:path*",
       "destination": "https://elclandestinord.com/auth/:path*",
-      "statusCode": 308
+      "statusCode": 307
     }
   ],
   "headers": [

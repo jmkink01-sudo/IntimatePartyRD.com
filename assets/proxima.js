@@ -79,7 +79,7 @@
       // Qué se puede decir en público: la misma regla de lib/eventosPublico.ts en el sistema de reservas.
       // Explícito: sin descripción (ahí va el lugar). Social: sin nombrar el local ni pisos.
       if (ev.solo_asistentes) resto.appendChild(el('p', '', 'Se abre con tu primera asistencia a un Intimate Social o a un Intimate. Los detalles se ven desde tu cuenta.'));
-      if (ev.registro_gratis) resto.appendChild(el('p', '', 'Una noche para conversar y conocer gente. Cada persona se registra con su propio WhatsApp.'));
+      if (ev.registro_gratis) resto.appendChild(el('p', '', 'Una noche para conversar y conocer gente. En pareja se hace un solo registro; quien viene por su cuenta usa su propio WhatsApp.'));
     }
     var fila = el('div', 'fila-btn');
     fila.appendChild(irA(ev, 'btn' + (ev.solo_asistentes ? ' borde' : ''), boton(ev)));
@@ -116,8 +116,29 @@
     var s = evs.filter(function (e) { return e.registro_gratis; })[0], h = s && taquillas(s)[0];
     if (h && $('hombre-solo')) $('hombre-solo').textContent = 'Paga ' + h[1] + ' en línea al reservar el Social; en la puerta no se cobra. Si el cupo está lleno, entras a la lista de espera.';
   }
+  // Las mismas noches, como eventos para Google: fecha, ciudad y precios de la base. Nunca el lugar.
+  function paraGoogle(evs) {
+    var lista = evs.map(function (ev) {
+      var oferta = function (nombre, precio) { return { '@type': 'Offer', name: nombre, price: precio, priceCurrency: 'DOP', url: RESERVA + encodeURIComponent(ev.slug || ev.id), availability: 'https://schema.org/InStock' }; };
+      var ofertas = (ev.registro_gratis ? [oferta('Parejas y mujeres, con registro', 0)] : []).concat((ev.evento_taquillas || [])
+        .filter(function (t) { return t.activo && Number(t.precio) > 0; }).map(function (t) { return oferta(t.nombre.split(' + ')[0], Number(t.precio)); }));
+      var d = { '@context': 'https://schema.org', '@type': 'Event', name: ev.titulo,
+        startDate: ev.fecha + (ev.hora ? 'T' + ev.hora.slice(0, 5) + ':00-04:00' : ''),
+        eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        description: tipo(ev) + '. Solo mayores de 18 años, con reserva.', typicalAgeRange: '18+',
+        organizer: { '@type': 'Organization', name: 'Intimate Party RD', url: 'https://www.intimatepartyrd.com' },
+        location: { '@type': 'Place', name: 'Lugar privado: se da al confirmar', address: { '@type': 'PostalAddress', addressLocality: 'Santiago de los Caballeros', addressCountry: 'DO' } } };
+      if (ev.imagen_url) d.image = [ev.imagen_url];
+      if (ofertas.length) d.offers = ofertas;
+      return d;
+    });
+    if (!lista.length) return;
+    var s = el('script', '', JSON.stringify(lista));
+    s.type = 'application/ld+json';
+    document.head.appendChild(s);
+  }
   function pintar(evs) {
-    portada(evs); social(evs);
+    portada(evs); social(evs); paraGoogle(evs);
     var g = $('noches'); if (!g) return;
     g.removeAttribute('aria-busy');
     if (!evs.length) { g.replaceChildren(aviso('Todavía no hay una fecha publicada. Las próximas noches salen aquí y en Instagram.')); return; }
