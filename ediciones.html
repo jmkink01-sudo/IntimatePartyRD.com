@@ -2,307 +2,69 @@
 <html lang="es-DO">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Historial de Ediciones | Intimate Party RD — Evento Swinger República Dominicana</title>
-  <meta name="description" content="Más de 14 ediciones del evento swinger más exclusivo de República Dominicana. Revive la historia de Intimate Party RD: desde Marzo 2025 hasta hoy." />
-  <meta name="keywords" content="historial intimate party RD, ediciones evento swinger RD, pasadas ediciones swinger Santo Domingo, intimate party 2025 2026, eventos adultos República Dominicana historial" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ediciones | Intimate Party RD, noches lifestyle en República Dominicana</title>
+  <meta name="description" content="Las ediciones de Intimate Party en República Dominicana desde marzo de 2025: más de 14 noches privadas para parejas y adultos de la comunidad lifestyle." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b0306" />
   <link rel="canonical" href="https://www.intimatepartyrd.com/ediciones" />
-  <meta property="og:title" content="14+ Ediciones — Historial Intimate Party RD" />
-  <meta property="og:description" content="El evento swinger más consistente de República Dominicana. Más de 14 ediciones desde 2025." />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.intimatepartyrd.com/ediciones" />
-  <meta property="og:image" content="https://www.intimatepartyrd.com/og-image.jpg" />
-  <meta name="theme-color" content="#0c0c0c" />
+  <meta property="og:title" content="Ediciones de Intimate Party RD" />
+  <meta property="og:description" content="Más de 14 noches privadas en República Dominicana desde marzo de 2025." />
+  <meta property="og:image" content="https://www.intimatepartyrd.com/og-image.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_DO" />
+  <meta property="og:site_name" content="Intimate Party RD" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root { --bg:#0c0c0c; --bg2:#111; --gold:#c9943a; --cream:#f0e8d8; --text:#d4ccc0; --muted:#a8a096; --border:rgba(201,148,58,0.2); }
-    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Montserrat',sans-serif; font-weight:300; line-height:1.7; }
-    a { color:var(--gold); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-
-    nav { display:flex; justify-content:space-between; align-items:center; padding:1.2rem 2rem; border-bottom:1px solid var(--border); }
-    .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--gold); letter-spacing:0.1em; }
-
-    .page-hero { padding:6rem 2rem 3rem; text-align:center; border-bottom:1px solid var(--border); background:var(--bg2); }
-    .page-label { font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
-    h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,6vw,4rem); font-weight:300; color:var(--cream); margin-bottom:0.5rem; }
-    h1 em { color:var(--gold); font-style:italic; }
-    .page-sub { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:var(--muted); }
-
-    .stats-bar { display:flex; justify-content:center; gap:3rem; padding:2.5rem 2rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
-    .stat-item { text-align:center; }
-    .stat-num { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; color:var(--gold); display:block; line-height:1; }
-    .stat-label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
-
-    .timeline { max-width:900px; margin:0 auto; padding:4rem 2rem; }
-
-    .year-section { margin-bottom:3rem; }
-    .year-label { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:rgba(201,148,58,0.15); margin-bottom:1.5rem; border-bottom:1px solid var(--border); padding-bottom:0.5rem; }
-
-    .event-row { display:grid; grid-template-columns:120px 1fr auto; gap:1.5rem; align-items:center; padding:1.2rem 1.5rem; border:1px solid var(--border); margin-bottom:0.8rem; transition:border-color 0.3s; }
-    .event-row:hover { border-color:rgba(201,148,58,0.4); }
-    .event-row.sold-out { border-color:rgba(201,148,58,0.5); background:rgba(201,148,58,0.03); }
-
-    .event-month { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:300; color:var(--cream); }
-    .event-info { }
-    .event-badge { display:inline-block; font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; padding:0.2rem 0.7rem; border:1px solid; margin-bottom:0.4rem; }
-    .badge-sold-out { color:#c9943a; border-color:rgba(201,148,58,0.5); background:rgba(201,148,58,0.08); }
-    .badge-finalizado { color:var(--muted); border-color:rgba(122,115,106,0.3); }
-    .badge-activo { color:#5fbf7a; border-color:rgba(95,191,122,0.4); background:rgba(95,191,122,0.05); }
-    .event-tickets { font-size:0.8rem; color:var(--muted); }
-    .event-tickets strong { color:var(--text); }
-
-    .fill-bar { width:100%; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; margin-top:0.4rem; overflow:hidden; }
-    .fill-bar-inner { height:100%; background:var(--gold); border-radius:2px; }
-
-    .event-stats { text-align:right; }
-    .event-fill { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; color:var(--gold); display:block; }
-    .event-fill-label { font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); }
-
-    .next-cta { background:var(--bg2); border-top:1px solid var(--border); padding:5rem 2rem; text-align:center; }
-    .next-cta h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:300; color:var(--cream); margin-bottom:0.8rem; }
-    .btn { display:inline-block; background:var(--gold); color:var(--bg); font-size:0.7rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; padding:1rem 2.5rem; margin-top:1.5rem; transition:opacity 0.2s; }
-    .btn:hover { opacity:0.85; text-decoration:none; }
-
-    footer { border-top:1px solid var(--border); padding:2rem; text-align:center; font-size:0.72rem; color:var(--muted); }
-
-    nav a { white-space:nowrap; }
-    @media(max-width:420px) { nav { padding:0.8rem 1rem !important; gap:0.5rem; } .nav-logo { font-size:1rem !important; letter-spacing:0.04em !important; } nav a:last-child { letter-spacing:0.08em !important; padding:0 0.6rem !important; } }
-    nav a, footer a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }
-    .btn { min-height:48px; display:inline-flex; align-items:center; justify-content:center; }
-    .alt a { display:inline-flex; align-items:center; min-height:44px; font-size:0.85rem; }
-    :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-
-    @media(max-width:600px) {
-      .event-row { grid-template-columns:1fr 1fr; }
-      .event-month { font-size:1.1rem; }
-      .stats-bar { gap:1.5rem; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/intimate.css" />
 </head>
 <body>
-
-<nav>
-  <a href="https://www.intimatepartyrd.com" class="nav-logo">Intimate Party RD</a>
-  <a href="/eventos" style="font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; border:1px solid var(--border); color:var(--gold); padding:0 1rem;">Próximas noches</a>
-</nav>
-
-<header class="page-hero">
-  <div class="page-label">Historial de Ediciones</div>
-  <h1>14 ediciones.<br><em>Una comunidad.</em></h1>
-  <p class="page-sub">El evento swinger más consistente de República Dominicana — desde 2025.</p>
-</header>
-
-<div class="stats-bar">
-  <div class="stat-item">
-    <span class="stat-num">14+</span>
-    <span class="stat-label">Ediciones realizadas</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">62%</span>
-    <span class="stat-label">Promedio de llenado</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">2016</span>
-    <span class="stat-label">Fundado en Nueva York</span>
-  </div>
-</div>
-
-<div class="timeline">
-
-  <!-- 2026 -->
-  <div class="year-section">
-    <div class="year-label">2026</div>
-
-    <div class="event-row">
-      <div class="event-month">Mayo 2026</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>36</strong> de 77 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:47%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">47%</span>
-        <span class="event-fill-label">Llenado</span>
+  <a class="salta" href="#contenido">Ir al contenido</a>
+  <header class="barra">
+    <div class="ancho">
+      <a class="logo" href="/" aria-label="Intimate Party RD, inicio"><img src="/assets/logo-intimate-rojo.png" alt="Intimate" width="101" height="38" /></a>
+      <ul class="enlaces" id="enlaces">
+        <li><a href="/eventos">Próximas noches</a></li>
+        <li><a href="/#primera-vez">Cómo se entra</a></li>
+        <li><a href="/#faq">Preguntas</a></li>
+        <li><a href="/#marcas">Marcas y lugares</a></li>
+        <li><a href="/cuenta">Mi cuenta</a></li>
+      </ul>
+      <div class="barra-fin">
+        <a class="btn borde chico" href="/eventos">Reservar</a>
+        <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="enlaces">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="rayas" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     </div>
-
-    <div class="event-row">
-      <div class="event-month">Abril 2026</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>43</strong> de 71 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:61%"></div></div>
+  </header>
+  <main id="contenido">
+    <section style="padding-top:clamp(2rem,5vw,4rem)">
+      <div class="ancho">
+        <h1>Más de 14 noches en República Dominicana</h1>
+        <p class="bajada">Empezamos en Nueva York en 2016. Estas son las ediciones que hemos hecho aquí desde marzo de 2025. De los asistentes no publicamos nombres ni fotos.</p>
+        <div class="fila-btn" style="margin-bottom:3rem"><a class="btn" href="/eventos">Ver las próximas noches</a></div>
+        <div class="anios">
+          <div><h2>2026</h2><ul><li>Septiembre</li><li>Julio</li><li>Junio</li><li>Mayo</li><li>Abril</li><li>Marzo</li><li>Febrero</li><li>Enero</li></ul></div>
+          <div><h2>2025</h2><ul><li>Octubre</li><li>Septiembre</li><li>Agosto</li><li>Julio</li><li>Junio</li><li>Mayo</li><li>Abril</li><li>Marzo</li></ul></div>
+        </div>
       </div>
-      <div class="event-stats">
-        <span class="event-fill">61%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="ancho">
+      <nav aria-label="Pie de página"><a href="/eventos">Próximas noches</a><a href="/cuenta">Mis entradas</a><a href="/ediciones">Ediciones</a><a href="/blog">Blog</a><a href="https://www.instagram.com/intimateparty.rd/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+      <p>© 2026 Intimate Party RD. Santiago, República Dominicana. Solo mayores de 18 años.</p>
     </div>
-
-    <div class="event-row">
-      <div class="event-month">Marzo 2026</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>49</strong> de 83 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:59%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">59%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Febrero 2026</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>28</strong> de 83 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:34%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">34%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Enero 2026</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>49</strong> de 78 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:63%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">63%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2025 -->
-  <div class="year-section">
-    <div class="year-label">2025</div>
-
-    <div class="event-row">
-      <div class="event-month">Octubre 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>40</strong> de 79 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:51%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">51%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Septiembre 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>39</strong> de 72 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:54%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">54%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Agosto 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>43</strong> de 57 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:75%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">75%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Julio 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>42</strong> de 58 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:72%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">72%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Junio 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>45</strong> de 66 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:68%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">68%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Mayo 2025</div>
-      <div class="event-info">
-        <div class="event-tickets"><strong>58</strong> de 58 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:100%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">100%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Abril 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>24</strong> de 47 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:51%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">51%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-
-    <div class="event-row">
-      <div class="event-month">Marzo 2025</div>
-      <div class="event-info">
-        <span class="event-badge badge-finalizado">Finalizado</span>
-        <div class="event-tickets"><strong>41</strong> de 57 asistentes</div>
-        <div class="fill-bar"><div class="fill-bar-inner" style="width:72%"></div></div>
-      </div>
-      <div class="event-stats">
-        <span class="event-fill">72%</span>
-        <span class="event-fill-label">Llenado</span>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<div class="next-cta">
-  <h2>La próxima<br><em>se reserva en línea</em></h2>
-  <p style="color:var(--muted); font-size:0.9rem;">Cupos limitados · Solo adultos +18 · República Dominicana</p>
-  <a href="/eventos" class="btn">Ver noches y reservar</a>
-  <p class="alt"><a href="https://www.instagram.com/intimateparty.rd/" target="_blank" rel="noopener noreferrer">o síguenos en @intimateparty.rd</a></p>
-</div>
-
-<footer>
-  © 2026 Intimate Party RD · República Dominicana · Solo Adultos +18 ·
-  <a href="https://www.intimatepartyrd.com">intimatepartyrd.com</a>
-</footer>
-
-<script src="https://elclandestinord.com/chat-widget.js" data-slug="intimate" defer></script>
+  </footer>
+  <script src="/assets/menu.js" defer></script>
+  <script src="/assets/medir.js" defer></script>
+  <script src="https://elclandestinord.com/chat-widget.js" data-slug="intimate" defer></script>
 </body>
 </html>
