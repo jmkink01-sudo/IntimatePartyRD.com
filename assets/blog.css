@@ -24,6 +24,10 @@ a:hover { text-decoration: underline; }
 .step-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--border); display: block; }
 .step-title { font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .3rem 0 .6rem; }
 .article-body .step p { font-size: .96rem !important; }
+.rule { border: 1px solid var(--border); padding: 1.5rem; margin: 1rem 0; display: flex; gap: 1.25rem; align-items: flex-start; }
+.rule-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--border); flex-shrink: 0; line-height: 1; }
+.rule-content h3 { font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 0 0 .5rem; }
+.article-body .rule-content p { margin: 0; font-size: .96rem; }
 .faq details { border-bottom: 1px solid var(--border); padding: .4rem 0; }
 .faq details summary { display: list-item; list-style: disclosure-closed; min-height: 44px; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; }
 .faq details[open] summary { list-style: disclosure-open; }

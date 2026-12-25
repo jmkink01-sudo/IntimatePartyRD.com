@@ -100,7 +100,7 @@
     return c;
   }
   // Se dice antes del botón: la dirección cambia al reservar.
-  function sistema() { return el('p', 'sistema', 'La reserva se completa en el sistema de El Clandestino.'); }
+  function sistema() { return el('p', 'sistema', 'La reserva se completa en nuestro sistema de reservas: verás otra dirección web.'); }
   function aviso(texto) {
     var v = el('div', 'vacio'), f = el('div', 'fila-btn');
     v.appendChild(el('p', '', texto)); f.appendChild(porInstagram('Preguntar por Instagram')); v.appendChild(f);
