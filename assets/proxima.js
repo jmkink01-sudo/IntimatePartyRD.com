@@ -82,7 +82,7 @@
       if (ev.registro_gratis) resto.appendChild(el('p', '', 'Una noche para conversar y conocer gente. En pareja se hace un solo registro; quien viene por su cuenta usa su propio WhatsApp.'));
     }
     // Solo con lo que se sabe: el nombre de la entrada ya lo dice y qué es lo confirmó el organizador.
-    if (taquillas(ev).some(function (t) { return /motor bunny/i.test(t[0]); })) resto.appendChild(el('p', '', 'Motor Bunny es un estimulador de placer femenino: las entradas que lo nombran traen un ticket para probarlo esa noche.'));
+    if (taquillas(ev).some(function (t) { return /motor bunny/i.test(t[0]); })) resto.appendChild(el('p', '', 'Motor Bunny es un estimulador de placer femenino: las entradas que dicen «1 ticket Motor Bunny» lo incluyen esa noche.'));
     resto.appendChild(sistema());
     var fila = el('div', 'fila-btn');
     fila.appendChild(irA(ev, 'btn' + (ev.solo_asistentes ? ' borde' : ''), boton(ev)));
