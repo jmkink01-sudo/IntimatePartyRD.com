@@ -1,0 +1,49 @@
+/* Blog: lo propio de los artículos. La base, el encabezado y el menú son los de assets/intimate.css (igual que la portada).
+   Letra mínima: 13 px (.8125rem). */
+:root { --gold: var(--rosa); --border: rgba(232,180,164,.2); }
+body { line-height: 1.8; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.barra a { color: inherit; }
+.barra .btn { color: var(--cream); }
+.barra a.btn:hover { text-decoration: none; }
+
+.article-hero { padding: 3.5rem 1.25rem 2.5rem; text-align: center; border-bottom: 1px solid var(--border); }
+.article-label { font-size: .8125rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.article-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 700px; margin: 0 auto 1rem; line-height: 1.2; }
+.article-meta { font-size: .8125rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+.article-body { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem; }
+.article-body h2 { font-size: 1.8rem; margin: 2.5rem 0 1rem; }
+.article-body h3 { font-size: 1.3rem; color: var(--gold); margin: 2rem 0 .8rem; }
+.article-body p { margin-bottom: 1.2rem; font-size: 1rem; }
+.article-body ul, .article-body ol { margin: 1rem 0 1.5rem 1.5rem; }
+.article-body li { margin-bottom: .6rem; font-size: .96rem; }
+.highlight { border-left: 2px solid var(--gold); padding: 1.2rem 1.5rem; background: rgba(232,180,164,.04); margin: 2rem 0; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--cream); }
+.step { border: 1px solid var(--border); padding: 1.5rem; margin: 1rem 0; }
+.step-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--border); display: block; }
+.step-title { font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .3rem 0 .6rem; }
+.article-body .step p { font-size: .96rem !important; }
+.faq details { border-bottom: 1px solid var(--border); padding: .4rem 0; }
+.faq details summary { display: list-item; list-style: disclosure-closed; min-height: 44px; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; }
+.faq details[open] summary { list-style: disclosure-open; }
+.faq details p { margin-top: .8rem; }
+.related { font-size: .9rem; }
+.cta-box { border: 1px solid var(--border); padding: 2rem 1.25rem; text-align: center; margin: 3rem 0; }
+.cta-box h3 { font-size: 1.6rem; color: var(--cream); margin: 0 0 .8rem; }
+.cta-box .btn { margin-top: 1rem; }
+.cta-box a.btn { color: #fff; }
+.cta-box a.btn:hover { text-decoration: none; }
+.cta-box .alt a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+
+.post-list { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.post-list .fila-btn { margin: 0 0 1rem; justify-content: center; }
+.post-list .fila-btn a.btn { color: #fff; text-decoration: none; }
+.post-list .fila-btn a.texto { color: var(--cream); text-decoration: underline; }
+.post { display: block; padding: 1.8rem 0; border-bottom: 1px solid var(--border); }
+.post:hover { text-decoration: none; }
+.post h2 { font-size: 1.7rem; margin-bottom: .4rem; }
+.post p { font-size: .96rem; color: var(--text); }
+
+footer { padding: 2rem 1.25rem calc(6rem + env(safe-area-inset-bottom)); text-align: center; font-size: .8125rem; }
+footer a { justify-content: center; }
